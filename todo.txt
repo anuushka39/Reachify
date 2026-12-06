@@ -1,0 +1,54 @@
+Resume parser – Upload PDF and extract skills, experience, education.
+Founder database – Store Indian startup and founder information.
+Matching engine – Match the user's profile with relevant founders.
+Email generator – Generate personalized cold emails.
+Email tracking – Track drafts and test email sending.
+
+Reachify's core workflow:
+1. User uploads their resume.
+2. System extracts skills, experience and education.
+3. System finds relevant Indian startup founders.
+4. Matching engine ranks founders based on commonalities.
+5. AI generates personalized cold emails.
+6. User reviews and sends a test email to themselves.
+7. User tracks outreach status.
+
+They often follow an approach called vertical slicing.
+Instead of writing all database files first, then all services, then all routers, they build one complete feature across all layers.
+
+Feature 1
+Resume upload:  User uploads PDF(Multipart form data)-> Resume Router(Validates request and file)-> Resume Service (Extracts text from PDF) -> Structured Profile(Education · Experience · Skills · Interests)
+Stage A: Upload PDF, validate it and extract its text.
+Stage B: Convert extracted text into structured profile information.
+{
+  "filename": "resume.pdf",
+  "message": "Resume uploaded successfully",
+  "profile": {
+    "education": [],
+    "experience": [],
+    "skills": [],
+    "interests": []
+  }
+}
+- Define resume schema.
+- Implement resume parsing service.
+- Create resume router.
+- Connect router to app.
+- Test PDF upload.
+
+Feature 2
+ Founder discovery
+- Design founder database table.
+- Create repository functions.
+- Implement founder service.
+- Create founder router.
+- Test founder listing.
+This way, every feature becomes functional before we move to the next one.
+
+One important production-code habit
+For every feature, ask yourself these five questions:
+1. What input does it receive?
+2. What validation should happen?
+3. What business logic should execute?
+4. What happens if something fails?
+5. What should the API return?
