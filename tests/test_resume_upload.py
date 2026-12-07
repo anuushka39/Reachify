@@ -1,3 +1,4 @@
+
 import pymupdf
 import pytest
 from fastapi.testclient import TestClient
@@ -5,6 +6,29 @@ from main import app
 
 
 client = TestClient(app)
+
+
+# Mock Gemini so automated tests don't depend on Google's API.
+@pytest.fixture
+def mock_resume_parser(monkeypatch):
+
+    def fake_parse_resume_text(extracted_text):
+        return {
+            "skills": ["Python", "FastAPI", "SQL"],
+            "education": [],
+            "experience": [],
+            "projects": [],
+            "publications": [],
+            "certifications": [],
+            "achievements": [],
+            "extracurriculars": [],
+            "interests": []
+        }
+
+    monkeypatch.setattr(
+        "backend.routers.resume.parse_resume_text",
+        fake_parse_resume_text
+    )
 
 
 # Generate a sample PDF for testing
@@ -28,7 +52,7 @@ def create_test_pdf():
 
 
 # 1. Valid PDF upload
-def test_upload_valid_resume():
+def test_upload_valid_resume(mock_resume_parser):
     pdf_bytes = create_test_pdf()
 
     response = client.post(
@@ -50,6 +74,11 @@ def test_upload_valid_resume():
     assert data["extraction_status"] == "success"
     assert "Python" in data["extracted_text"]
     assert data["page_count"] == 1
+
+    # Verify structured profile returned by mocked parser.
+    assert data["parsed_profile"]["skills"] == [
+        "Python", "FastAPI", "SQL"
+    ]
 
 
 # 2. Invalid file extension
@@ -123,10 +152,10 @@ def test_upload_large_file():
 
 
 # 6. Rate limiting
-def test_resume_rate_limit():
+def test_resume_rate_limit(mock_resume_parser):
     pdf_bytes = create_test_pdf()
 
-    # Create a separate test client with a different IP
+    # Use a separate IP to isolate rate-limit tracking.
     rate_limit_client = TestClient(
         app,
         client=("192.0.2.10", 12345)

@@ -69,4 +69,30 @@ class ResumeUploadResponse(BaseModel):
     warning: str | None = None
     parsed_profile: CandidateProfile
 
+#for database
+from datetime import datetime
+from pydantic import EmailStr
+
+
+class CandidateCreateRequest(BaseModel):
+    name: str
+    email: EmailStr
+    phone: str | None = None
+    location: str | None = None
+    linkedin: str | None = None
+    github: str | None = None
+    profile: CandidateProfile
+
+
+class CandidateResponse(BaseModel):
+    id: int
+    name: str
+    email: EmailStr
+    phone: str | None = None
+    location: str | None = None
+    linkedin: str | None = None
+    github: str | None = None
+    profile: CandidateProfile
+    created_at: datetime
+    updated_at: datetime
 
