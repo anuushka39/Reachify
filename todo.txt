@@ -12,9 +12,41 @@ Reachify's core workflow:
 5. AI generates personalized cold emails.
 6. User reviews and sends a test email to themselves.
 7. User tracks outreach status.
+...
+Complete user journey
+1. Build your candidate profile
+2. Discover relevant startup founders
+3. Explore founder profiles
+4. Generate personalized cold emails
+5. Review, edit and send emails
+6. Track outreach progress
+
+
 
 They often follow an approach called vertical slicing.
 Instead of writing all database files first, then all services, then all routers, they build one complete feature across all layers.
+
+todos of every functionality-- 1) Development sequence: What we design and implement first.
+2)Runtime sequence: What happens when a user actually uploads a PDF.
+
+-------------------
+Development sequence — what we write, in order
+1. Define the response schema Already done 
+   Decide what the API will return after processing the resume.
+2. Design the service function 
+   Decide what operation is needed, what input it accepts, what it does and what it returns.
+3. Implement the service
+   Write the actual PDF validation and text extraction logic.
+4. Create the router endpoint 
+   Receive the uploaded PDF, pass it to the service and return the result.
+5. Connect the router to the application 
+   Register resume.router in the application entry point.
+6. Test the endpoint 
+   Test valid PDFs, invalid files, oversized files, empty PDFs and scanned PDFs.
+7. Improve error handling 
+   Add consistent custom exceptions and centralized handlers for errors that the feature can produce.
+   --------------------------------
+
 
 Feature 1
 Resume upload:  User uploads PDF(Multipart form data)-> Resume Router(Validates request and file)-> Resume Service (Extracts text from PDF) -> Structured Profile(Education · Experience · Skills · Interests)
@@ -52,3 +84,177 @@ For every feature, ask yourself these five questions:
 3. What business logic should execute?
 4. What happens if something fails?
 5. What should the API return?
+
+..--------
+Phase 1 — User profile and resume processing
+In progress
+#	Feature	What we'll build
+1	Resume upload	--- Upload PDF, validate file, extract text
+2	Resume parsing	--- Extract education, skills, experience, companies and interests
+3	Structured profile	--- Convert extracted information into structured JSON
+4	Manual profile editing	--- Allow users to correct or add missing information
+5	Profile persistence	--- Save candidate profiles in the database
+End result: A candidate profile that Reachify can use for matching.
+
+Phase 2 — Indian startup and founder database
+#	Feature	What we'll build
+6	Startup data sourcing	--- Collect Indian startup information from permitted public sources
+7	Startup database	--- Store startup name, industry, description, location, website and stage where available
+8	Founder identification	--- Identify founders and their roles
+9	Founder database	--- Store founder names, roles, companies, backgrounds and public profile links
+10	Email discovery	--- Develop a method to identify potential founder email addresses
+11	Email verification	--- Check whether discovered addresses appear valid
+12	Data import pipeline	--- Import, clean, deduplicate and update startup/founder records
+End result: Our own searchable database of Indian startups and founders.
+Important: We should start with a small, credible sample rather than trying to collect thousands of records. The assignment explicitly values a real sample and a credible sourcing method.
+Phase 3 — Founder discovery and matching
+#	Feature	What we'll build
+13	Founder search	--- Retrieve founders from our database
+14	Candidate-founder matching	--- Compare candidate and founder backgrounds
+15	Similarity scoring	--- Calculate commonality scores using skills, education, experience and interests
+16	Match ranking	--- Rank founders by relevance
+17	Match explanation	--- Explain why a founder is relevant to the candidate
+18	Filters	--- Filter by startup industry, location, role and other available attributes
+Example:
+A candidate has Python, FastAPI and machine learning experience.
+Reachify finds a founder at an AI startup whose background overlaps with these skills.
+It might explain:
+- Both have a machine learning background.
+- Both have experience with Python.
+- The startup works in AI.
+The match score should be explainable, not just an arbitrary number.
+Phase 4 — Founder profile view
+#	Feature	What we'll build
+19	Founder detail page	--- Show founder information
+20	Professional background	--- Display previous experience and education when available
+21	Startup information	--- Show company description, industry, website and other details
+22	Commonality highlights	--- Highlight shared skills, interests and experience
+23	Contact information	--- Show discovered email and verification status
+
+End result: Users can understand whom they're contacting before writing an email.
+Phase 5 — AI-powered personalized email generation
+#	Feature	What we'll build
+24	Email generation	--- Generate a cold email for a selected founder
+25	Context-based personalization	--- Use actual candidate-founder commonalities
+26	Email subject generation	--- Generate relevant subject lines
+27	Tone customization	--- Allow professional, friendly or concise styles
+28	Email preview	--- Display the generated email
+29	Email editing	--- Let users modify the subject and body
+30	Truthfulness checks	--- Avoid inventing experience, achievements or connections
+Example:
+
+Instead of a generic email:
+Hello, I am looking for an opportunity at your company.
+Reachify generates something that references a genuine shared interest or technical background.
+We will prioritize truthful personalization over unnecessarily fancy AI-generated language.
+Phase 6 — Email sending
+#	Feature	What we'll build
+31	Email configuration---	Configure sender email
+32	SMTP integration---	Connect to an email service
+33	Test email---	Send a test email to yourself
+34	Send confirmation---	Confirm before sending
+35	Send status---	Store whether the email was sent successfully
+36	Duplicate prevention---	Prevent accidental repeated outreach
+Assignment restriction
+We will not send emails to real founders during the assignment. A test send to yourself is sufficient. Proofr - Tech Internship Assignment Brief.pdf
+
+Phase 7 — Outreach tracking
+#	Feature	What we'll build
+37	Outreach history---	List founders contacted
+38	Status tracking	---Draft, sent, replied, follow-up needed
+39	Notes	---Add notes about each interaction
+40	Follow-up reminders---	Track when a follow-up is due
+41	Outreach dashboard	---Display outreach activity and status counts
+For the MVP, we'll track what our application actually knows. We won't pretend to detect replies or email opens unless we've implemented a reliable integration for them.
+Phase 8 — Frontend and product experience
+These features will be developed alongside the backend rather than postponed until the very end.
+#	Feature	What we'll build
+42	Landing page---	Explain Reachify
+43	Profile onboarding---	Upload resume and enter profile details
+44	Candidate dashboard---	Show candidate profile and matches
+45	Founder discovery UI---	Display ranked founder cards
+46	Founder detail UI	---Show founder profile
+47	Email editor---	Preview and edit generated emails
+48	Outreach dashboard---	Display outreach records
+49	Responsive design---	Make the application usable on different screen sizes
+50	Loading and error states---	Handle processing, empty results and API errors
+
+Phase 9 — Submission and documentation
+These are explicit deliverables, not optional polish.
+#	Deliverable	What we'll prepare
+51	GitHub repository--- 	Organized source code
+52	README--- 	Installation, setup and execution instructions
+53	Methodology document--- 	Explain the approach and decisions
+54	Data sourcing note--- 	Number of startups, sources and selection criteria
+55	Founder email approach--- 	Discovery, verification and estimated cost per 1,000 founders
+56	Architecture documentation--- 	Tech stack and component flow
+57	Limitations and trade-offs	--- Explain what works and what doesn't
+58	Beyond the product--- 	Explain future ideas and scalability
+The methodology document must use the headings specified in the assignment, including Approach, Data sourcing, Email-finding method, Matching and personalisation, Tools and AI used, Tech stack and architecture, Costs, Limitations and trade-offs, and Beyond the product. Proofr - Tech Internship Assignment Brief.pdf
+
+Recommended implementation order
+We have 58 tasks on the full roadmap, but we should not implement all 58 before submitting. Here's the practical priority.
+MVP — must work end-to-end
+Highest priority
+1. Resume upload and validation — completed and tested.
+2. Resume parsing and structured candidate profile.
+3. Store candidate profile.
+4. Build a small Indian startup/founder dataset.
+5. Founder discovery and matching.
+6. Ranked founder results with match explanations.
+7. Founder profile view.
+8. Personalized email generation.
+9. Email review and editing.
+10. Test email to yourself.
+11. Basic outreach tracking.
+12. README and methodology document.
+    
+  * If time permits
+    Secondary priority
+- Advanced filtering and sorting.
+- Tone customization.
+- Follow-up reminders.
+- Better dashboard analytics.
+- More sophisticated semantic matching.
+- More advanced UI animations and polish.
+  
+* Future improvements
+  Beyond assignment
+- Automated email reply detection.
+- Email engagement analytics.
+- Larger founder database.
+- Scheduled outreach.
+- More advanced matching models.
+- Multi-user authentication and account management.
+
+Suggested backend architecture
+To avoid repeating the folder-structure confusion we had earlier, here's the logical organization I'd aim for. We can add modules as each feature is implemented, not all at once.
+backend/
+│
+├── core/
+│   ├── exceptions.py
+│   └── rate_limiter.py
+│
+├── models/
+│   ├── schemas.py
+│   └── database_models.py
+│
+├── routers/
+│   ├── resume.py
+│   ├── profile.py
+│   ├── founders.py
+│   ├── matching.py
+│   ├── emails.py
+│   └── outreach.py
+│
+├── services/
+│   ├── resume_service.py
+│   ├── profile_service.py
+│   ├── founder_service.py
+│   ├── matching_service.py
+│   ├── email_service.py
+│   └── outreach_service.py
+│
+└── database/
+    ├── connection.py
+    └── ...

@@ -16,7 +16,7 @@ def validate_pdf(file_bytes, filename):
     if len(file_bytes) > MAX_FILE_SIZE:
         raise ResumeTooLargeError("Resume size cannot exceed 5 MB.")
     try: #2. doc khol liya now?
-        with fitz.open(stream=file_bytes, filetype="pdf") as document:
+        with pymupdf.open(stream=file_bytes, filetype="pdf") as document:
             if document.needs_pass:
                 raise InvalidResumeError(
                     "Password-protected PDFs are not supported.")
@@ -32,7 +32,7 @@ def validate_pdf(file_bytes, filename):
 #Extracts text from PDF pages & returns Dictionary containing extracted text and page count.
 def extract_text_from_pdf(file_bytes):
     try:
-        with fitz.open(stream=file_bytes, filetype="pdf") as document:
+        with pymupdf.open(stream=file_bytes, filetype="pdf") as document:
             page_texts = []
             for page in document:
                 text = page.get_text("text").strip()
@@ -72,3 +72,4 @@ def process_resume(file_bytes, filename):
         "extraction_status": extraction_status,
         "warning": warning
     }
+#use spaCy for language processing and organisation/date recognition, and use the ESCO skills dataset as an external vocabulary for skills. That means we don't maintain a Python list containing every skill ourselves.
